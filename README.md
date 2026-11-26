@@ -14,7 +14,7 @@
 | **SEO**（Google検索） | 10カテゴリ（題名・説明文の全角の長さ、見出し、構造化データ、OGP、表示速度、日本語サイト固有など） | `kseo.php` |
 | **AEO**（AIの回答に答えとして引用されるか） | 7観点（結論が先にあるか、定義の文、質問と短い答え、根拠・出典、読みやすさ、検索意図の網羅、断定・根拠なしの数字）。日本語と英語でそれぞれの言い回しで判定 | `ktrackgeoseo_aeo.php` |
 | **GEO**（AI検索に読まれるか） | 8観点（AIクローラーの許可、llms.txt、構造化データ、メタ情報、コンテンツ、更新シグナル、AI向け発見性、ブランド） | `ktrackgeo_geo.php` |
-| **AIクローラーの実測** | GPTBot・ClaudeBot・PerplexityBot などの訪問、人のアクセスと流入元 | `ktrackgeo.php` ＋ `ktrackgeo_dashboard.php` |
+| **AIクローラーの実測** | GPTBot・ClaudeBot・PerplexityBot などの訪問、人のアクセスと流入元 | `ktrackgeo.php` ＋ `ktrackgeo_dashboard.php`（静的HTMLのサイトは `ktrackgeo_bot_gate.php`＋`.htaccess` の書き換え、PHPのサイトは `ktrackgeo_bot_prepend.php` でサーバー側に記録） |
 
 - **判定に生成AIを使いません。**同じページなら何度測っても同じ結果です。「直したのに点が下がった」が起きません
 - 直すことを、重い順・効果の大きい順に出します

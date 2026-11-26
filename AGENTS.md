@@ -22,6 +22,8 @@ AEO   ktrackgeoseo_aeo.php     AIの回答に引用されやすいか（7観点�
 GEO   ktrackgeo_geo.php        AI検索に読まれるか（8観点・生成AIを使わない）
 実測  ktrackgeo.php            実際に誰が来たか（人／AI／検索エンジン）
 画面  ktrackgeo_dashboard.php  計測を見る
+AI    ktrackgeo_bot_gate.php   静的HTMLを読みに来たAIクローラーを記録（.htaccess の書き換えから。htaccess-bot-gate.example）
+      ktrackgeo_bot_prepend.php PHPのページ全部でAIクローラーを記録（auto_prepend_file）
 ```
 
 ## 勝手に変えてはいけないこと

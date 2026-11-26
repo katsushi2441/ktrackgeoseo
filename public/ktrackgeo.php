@@ -114,6 +114,8 @@ function ktg_ai_bots() {
         'oai-searchbot' => 'OAI-SearchBot (ChatGPT検索)',
         'chatgpt-user' => 'ChatGPT-User',
         'claudebot' => 'ClaudeBot (Anthropic)',
+        'claude-user' => 'Claude-User',
+        'claude-searchbot' => 'Claude-SearchBot',
         'claude-web' => 'Claude-Web',
         'anthropic-ai' => 'Anthropic-AI',
         'perplexitybot' => 'PerplexityBot',
@@ -129,6 +131,8 @@ function ktg_ai_bots() {
         'youbot' => 'YouBot',
         'timpibot' => 'Timpibot',
         'omgili' => 'Omgili',
+        'mistralai-user' => 'MistralAI-User',
+        'duckassistbot' => 'DuckAssistBot',
     );
 }
 

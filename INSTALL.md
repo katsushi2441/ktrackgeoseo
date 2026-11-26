@@ -12,6 +12,9 @@ ktrackgeoseo.php          入口（URLを入れて診断する画面）
 kseo.php                  SEO診断（単独の画面としても使えます）
 ktrackgeo.php             計測（人とAIクローラーの訪問を記録）
 ktrackgeo_dashboard.php   計測の画面
+ktrackgeo_bot_gate.php    静的HTMLを読みに来たAIクローラーを記録する（.htaccess から呼ばれる）
+ktrackgeo_bot_prepend.php PHPのページ全部でAIクローラーを記録する（auto_prepend_file）
+htaccess-bot-gate.example 上の書き換えの見本（サイトの .htaccess に足す。このファイル自体は置かなくてよい）
 ktrackgeoseo_aeo.php      AEO診断
 ktrackgeo_geo.php         GEO診断
 kseo_data/.htaccess       ← 忘れると診断結果が外から読めます
@@ -37,9 +40,13 @@ php scripts/make_password_hash.php 'パスワード'
 
 ## 3. 計測を入れる（任意・AIクローラーを測るなら必須）
 
-人のアクセスは各ページの `</head>` 直前のタグで、AIクローラーは PHP のページの一番上の
-`<?php require_once __DIR__ . '/ktrackgeo.php'; ?>` で記録します。
-くわしくは `skills/ktrackgeo-install/SKILL.md` を見てください。
+人のアクセスは各ページの `</head>` 直前のタグで記録します。
+AIクローラー（GPTBot・ChatGPT-User・ClaudeBot など）は JavaScript を実行しないので、サーバー側で記録します。
+
+- **静的HTMLのサイト**: `ktrackgeo_bot_gate.php` を置き、サイトの一番上の `.htaccess` に `htaccess-bot-gate.example` の書き換えを足す。クローラーが `.html` を開いたときだけ記録してから元の HTML を返す（人は通らない）
+- **PHPのサイト**: ページの一番上に `<?php require_once __DIR__ . '/ktrackgeo.php'; ?>`、または `ktrackgeo_bot_prepend.php` を `auto_prepend_file` で全ページに読み込ませる
+
+手順と確認（クローラーのふりをした curl）は `skills/ktrackgeo-install/SKILL.md` の手順5を見てください。
 
 ## 4. 確認
 

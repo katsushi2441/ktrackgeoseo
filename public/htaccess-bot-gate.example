@@ -1,0 +1,20 @@
+# 静的HTMLのサイトで、AI・検索エンジンのクローラーの訪問を記録する（Kurage Track & GEO）。
+# サイトの一番上（DocumentRoot）の .htaccess に、下の <IfModule> ごと足してください。
+# クローラーが .html（または / で終わるURL）を開いたときだけ ktrackgeo_bot_gate.php に回し、記録してから元の HTML を返します。
+# 人のアクセスはここを通りません。
+#
+# ktrackgeo を DocumentRoot 以外（例: /ktrackgeoseo/）に置いたときは、最後の RewriteRule の行先を
+#   RewriteRule ^ /ktrackgeoseo/ktrackgeo_bot_gate.php [L]
+# のように、置いた場所に合わせてください。
+# すでに RewriteEngine On がある .htaccess なら、その下に RewriteCond と RewriteRule の4行だけを足します
+# （下の階層のフォルダに別の .htaccess で RewriteEngine On があると、その階層ではこの書き換えが効きません。
+#   その .htaccess にも同じ4行を足してください）。
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_USER_AGENT} (GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-User|Claude-SearchBot|anthropic-ai|PerplexityBot|Perplexity-User|Google-Extended|Googlebot|bingbot|Applebot|MistralAI-User|DuckAssistBot|meta-externalagent|CCBot|Amazonbot) [NC]
+  RewriteCond %{REQUEST_URI} (\.html?|/)$
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^ /ktrackgeo_bot_gate.php [L]
+</IfModule>

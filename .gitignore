@@ -6,3 +6,6 @@ public/ktg_data/*
 public/ktgs_data/*
 !public/ktgs_data/.htaccess
 public/*_config.php
+public/*.log
+public/.ktg_salt
+public/.*_salt

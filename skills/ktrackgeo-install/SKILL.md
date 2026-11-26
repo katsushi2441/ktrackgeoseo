@@ -61,17 +61,43 @@ document.head.appendChild(s)})();</script>
 ### 5. AIクローラーの計測を入れる（重要）
 
 **手順4だけでは、GPTBot や ClaudeBot の訪問は測れません。**
-クローラーは JavaScript を実行しないためです。
+クローラーは JavaScript を実行しないためです。サーバー側で記録する仕組みを入れます。
+サイトの作りに合わせて、当てはまるものを全部やってください。
 
-PHPのページなら、**ファイルの一番上**（`<?php` の直後、何か出力する前）にこれを入れます。
+**(a) 静的HTMLのページ（.html）があるサイト** — `ktrackgeo_bot_gate.php` を使う
 
-```php
-<?php require_once __DIR__ . '/ktrackgeo.php'; ?>
+1. `ktrackgeo_bot_gate.php` を `ktrackgeo.php` と同じフォルダに置く
+2. サイトの一番上（DocumentRoot）の `.htaccess` に、`htaccess-bot-gate.example` の `<IfModule mod_rewrite.c>` の中身を足す
+   - ktrackgeo を DocumentRoot 以外（例: `/ktrackgeoseo/`）に置いたときは、`RewriteRule` の行先をその場所に直す
+   - すでに `RewriteEngine On` がある `.htaccess` には、`RewriteCond` 3行と `RewriteRule` 1行だけを足す
+   - **下の階層に `RewriteEngine On` を持つ別の `.htaccess` があると、その階層では効かない。** その `.htaccess` にも同じ4行を足す
+3. クローラーが `.html` を開いたときだけ、この PHP が記録してから元の HTML をそのまま返す。人のアクセスは通らない（速さも計測タグの記録も変わらない）
+
+確認（必須）: クローラーのふりをして開き、画面に AI の訪問が1件増えることを見る。
+
+```
+curl -s -o /dev/null -w "%{http_code}\n" -A "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)" https://（サイト）/（どれかの .html）
 ```
 
-静的HTMLのページしか無い場合は、**AIクローラーは測れません**。
-その旨を利用者にはっきり伝えてください。黙って0件を見せると
-「AIに読まれていない」と誤解されます。
+200 が返り、`ktrackgeo.php?dashboard=1` の「AIクローラー」に GPTBot が出れば成功。404 なら `RewriteRule` の行先か、ファイルの置き場所が違う。
+**ページの表示が崩れたり 500 になったら、足した4行をすぐ消す。**
+
+**(b) PHPのページがあるサイト** — どちらか一方
+
+- ページを1つずつ直す: ファイルの一番上（`<?php` の直後、何か出力する前）に
+  ```php
+  <?php require_once __DIR__ . '/ktrackgeo.php'; ?>
+  ```
+- 全部のPHPのページにまとめて入れる: `ktrackgeo_bot_prepend.php` を `auto_prepend_file` で読み込ませる
+  - FastCGI / CGI のサーバー（多くのレンタルサーバー）: 公開フォルダの `.user.ini` に
+    `auto_prepend_file = "/（サーバー上の絶対パス）/ktrackgeo_bot_prepend.php"`
+  - Apache のモジュール（mod_php）のサーバー: `.htaccess` に
+    `php_value auto_prepend_file "/（サーバー上の絶対パス）/ktrackgeo_bot_prepend.php"`
+  - どちらで動いているかは `phpinfo()` の「Server API」で分かる。合わない方に書くと効かない（mod_php に `.user.ini` は読まれず、FastCGI で `php_value` を書くと 500 になる）
+  - クローラーだけを記録する（人はタグで記録されるので二重にならない）
+
+`.htaccess` を書き換えられないサーバーで、静的HTMLしか無い場合は、**AIクローラーは測れません**。
+その旨を利用者にはっきり伝えてください。黙って0件を見せると「AIに読まれていない」と誤解されます。
 
 ### 6. 動作を確認する
 
@@ -89,5 +115,5 @@ PHPのページなら、**ファイルの一番上**（`<?php` の直後、何�
 | 画面が真っ白 | PHPのバージョンが古い。レンタルサーバーの設定でPHP 7.4以上にする |
 | 文字が化ける | サーバーが文字コードを返していない。`.htaccess` に `AddDefaultCharset UTF-8` |
 | 数字が増えない | タグのURLが違う。ブラウザの開発者ツールで404が出ていないか見る |
-| AIが0件のまま | 手順5をやっていない。あるいは静的HTMLのみのサイト |
+| AIが0件のまま | 手順5をやっていない。静的HTMLなら (a) の `.htaccess` が効いているか、クローラーのふりをした curl で確かめる。下の階層の `.htaccess` に `RewriteEngine On` があるとそこでは効かない |
 | 「サイト内の移動」が0で外部流入が多すぎる | `KTG_OWN_HOSTS` が未設定 |
