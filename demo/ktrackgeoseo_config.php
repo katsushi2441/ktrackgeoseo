@@ -46,7 +46,7 @@ function ktgs_demo_after_share(array $r, bool $share): string
   } elseif ($total > 0) {
     $h = 'この' . $total . '件の直し、AI-SNS顧問の15時間でやります';
     $lead = $e($host) . ' で、直したほうがいいことが <b>SEO ' . $nseo . '件・AEO ' . $naeo . '件・GEO ' . $ngeo . '件</b> 見つかりました。'
-      . 'どこを直すかをお伝えし、AI-SNS顧問の月15時間の中で、AIを使って直します。直したらこの診断で測り直し、点数で確かめます。';
+      . 'どこを直すかをお伝えし、AI-SNS顧問の月16時間の中で、AIを使って直します。直したらこの診断で測り直し、点数で確かめます。';
   } else {
     $h = 'サイトは整っています。次は、Xから人を呼ぶ番です';
     $lead = $e($host) . ' は、検索にもAIにも読まれる準備ができています。AI-SNS顧問では、Xで信用のある人とつながり、このサイトに人を呼んで、問い合わせ・採用・PRにつなげます。';
@@ -74,11 +74,11 @@ function ktgs_demo_after_share(array $r, bool $share): string
     . '<div><span class="tag2">AI-SNS顧問（X運用 × ホームページ × Webシステム）</span>'
     . '<h2>' . $h . '</h2><p>' . $lead . '</p></div></div>'
     . '<div class="g3">'
-    . '<div><b>ホームページを直す</b>診断の「直すこと」、LPの作成、Webシステムの開発まで。AI生成とバイブコーディングで、月15時間の中で進めます。</div>'
+    . '<div><b>ホームページを直す</b>診断の「直すこと」、LPの作成、Webシステムの開発まで。AI生成とバイブコーディングで、月16時間の中で進めます。</div>'
     . '<div><b>Xで人を呼ぶ</b>つながる相手の設計、AIが拾う返信候補、当社代表のXからの後押し。国会議員や経営者とつながってきたやり方で支援します。</div>'
     . '<div><b>数字を一緒に見る</b>報告書は作りません。Xのアナリティクスと Search Console を御社で見られるようにして、打ち合わせで次の手を決めます。</div>'
     . '</div>'
-    . '<div class="try"><b class="p">まず1か月だけ 15時間 100,000円</b>（税別・先払い）<br>通常は月15時間・税別150,000円。続けるかどうかは、1か月使ってから決められます。'
+    . '<div class="try"><b class="p">まず1か月だけ 15時間 100,000円</b>（税別・先払い）<br>通常は月16時間・税別160,000円。続けるかどうかは、1か月使ってから決められます。'
     . '<div class="camp">🎁 <b>今だけ：</b>このシステム（Kurage Track &amp; GEO &amp; SEO）を御社のサイトに導入し、AI検索のクローラーが来ているかまで見られるようにします。</div></div>'
     . '<div class="acts"><a class="btn main" href="' . $e($contact) . '" style="font-size:15px;padding:11px 22px">この診断結果をもとに相談する</a>'
     . '<a class="btn" href="' . $e($lp) . '">AI-SNS顧問の内容を見る</a></div>'
