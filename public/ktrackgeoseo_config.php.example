@@ -15,3 +15,5 @@ define('KTGS_RATE_PER_HOUR', 20);
 // 公開URLとOGP画像（任意）
 define('KTGS_CANONICAL', '');
 define('KTGS_OG_IMAGE', '');
+// AI の窓口（MCP・読むだけ）の合言葉。php -r "echo bin2hex(random_bytes(32));" で作る（32字以上）。空なら閉じている
+define('KTGS_API_TOKEN', '');

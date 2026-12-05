@@ -248,7 +248,11 @@ function ktg_write($visitor, $url, $ref, $ua, $title) {
 function ktg_aggregate($since_ts) {
     // 集計は毎回ログを全部読む。鍵を掛けない運用だと開かれるたびに走るので、
     // 少しの間だけ結果を持ち回る。取りこぼしても次の更新で反映される。
-    $cache = KTG_LOG_DIR . '/.ktg_cache_' . md5((string)$since_ts) . '.json';
+    // 鍵は持ち回る時間の幅で丸める。「直近24時間」は開くたびに起点が1秒ずつずれるので、
+    // 丸めないと開くたびに新しいファイルができて消えずに溜まる（2026-12-05 デモで約150個）。
+    $win = max(60, (int)KTG_CACHE_SECONDS);
+    $key = ($since_ts === null) ? 'all' : (string)(intval($since_ts / $win) * $win);
+    $cache = KTG_LOG_DIR . '/.ktg_cache_' . md5($key) . '.json';
     if (KTG_CACHE_SECONDS > 0 && file_exists($cache)
         && (time() - filemtime($cache)) < KTG_CACHE_SECONDS) {
         $hit = json_decode((string)@file_get_contents($cache), true);
@@ -258,6 +262,10 @@ function ktg_aggregate($since_ts) {
     if (KTG_CACHE_SECONDS > 0) {
         @file_put_contents($cache, json_encode($out), LOCK_EX);
         @chmod($cache, 0600);
+        // 期限の切れた持ち回りを片付ける（レンタルサーバーはファイルの数に上限がある）
+        foreach ((array)glob(KTG_LOG_DIR . '/.ktg_cache_*.json') as $old) {
+            if ($old !== $cache && is_file($old) && (time() - filemtime($old)) > $win * 2) { @unlink($old); }
+        }
     }
     return $out;
 }

@@ -16,6 +16,7 @@ ktrackgeo_bot_gate.php    静的HTMLを読みに来たAIクローラーを記録
 ktrackgeo_bot_prepend.php PHPのページ全部でAIクローラーを記録する（auto_prepend_file）
 htaccess-bot-gate.example 上の書き換えの見本（サイトの .htaccess に足す。このファイル自体は置かなくてよい）
 ktrackgeoseo_aeo.php      AEO診断
+ktrackgeoseo_api.php      AI の窓口（MCP・読むだけ。KTGS_API_TOKEN を入れるまで閉じている）
 ktrackgeo_geo.php         GEO診断
 kseo_data/.htaccess       ← 忘れると診断結果が外から読めます
 ktg_data/.htaccess        ← 忘れるとログが外から読めます
@@ -47,6 +48,16 @@ AIクローラー（GPTBot・ChatGPT-User・ClaudeBot など）は JavaScript �
 - **PHPのサイト**: ページの一番上に `<?php require_once __DIR__ . '/ktrackgeo.php'; ?>`、または `ktrackgeo_bot_prepend.php` を `auto_prepend_file` で全ページに読み込ませる
 
 手順と確認（クローラーのふりをした curl）は `skills/ktrackgeo-install/SKILL.md` の手順5を見てください。
+
+## 3.5 AI から読む（MCP・任意）
+
+`ktrackgeoseo_config.php` に `define('KTGS_API_TOKEN', '…');`（`php -r "echo bin2hex(random_bytes(32));"` で作った32字以上）を入れ、AI を使う PC に `public/ktrackgeoseo_mcp.php` を置いて登録します（サーバーには置かなくてよい）。
+
+```
+claude mcp add ktrackgeoseo -e KTGS_URL=https://（サイト）/ktrackgeoseo.php -e KTGS_TOKEN=（合言葉） -- php /path/to/ktrackgeoseo_mcp.php
+```
+
+AI は保存された診断の結果と計測の集計を読むだけで、新しい診断をかける・設定を変えることはできません。
 
 ## 4. 確認
 

@@ -28,6 +28,7 @@ if (!defined('KTGS_DEMO_FOOTER'))   { define('KTGS_DEMO_FOOTER', ''); }     // �
 if (!defined('KTGS_LITE'))          { define('KTGS_LITE', false); }         // true で点数と観点ごとの点だけを出す（直すこと・診断書を出さない。デモ版用）
 if (!defined('KTGS_CANONICAL'))     { define('KTGS_CANONICAL', ''); }       // 公開URL（設定するとcanonical・OGPを出す）
 if (!defined('KTGS_OG_IMAGE'))      { define('KTGS_OG_IMAGE', ''); }        // OGP画像のURL（1200×630）
+if (!defined('KTGS_API_TOKEN'))     { define('KTGS_API_TOKEN', ''); }       // AI の窓口（MCP・読むだけ）の合言葉。32字以上。空なら閉じている
 
 // 2つの診断を部品として読む。kseo.php は KSEO_AS_LIBRARY があると画面を出さずに戻る。
 define('KSEO_AS_LIBRARY', true);
@@ -42,6 +43,9 @@ if (is_file(__DIR__ . '/ktrackgeo.php')) {
 date_default_timezone_set('Asia/Tokyo');
 @set_time_limit(180);
 session_start();
+
+// AI の窓口（MCP・読むだけ）。KTGS_API_TOKEN が無ければ ktrackgeoseo_api.php が 404 を返す
+if (($_GET['api'] ?? '') === 'mcp' && is_file(__DIR__ . '/ktrackgeoseo_api.php')) { require __DIR__ . '/ktrackgeoseo_api.php'; exit; }
 
 function ktgs_h($v): string { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 

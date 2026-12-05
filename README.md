@@ -22,6 +22,23 @@
 - **結果ページとカード画像**：診断ごとに結果ページ（`ktrackgeoseo.php?r=…`・検索エンジンには出さない）と、ドメイン名と3つの点を描いたカード画像（OGP・1200×630）を作ります。「Xに投稿」「投稿文をコピー」のボタンで、点数とURLをそのままXに貼れます。3つとも80点以上なら札が付きます
 - カード画像は PHP の GD（FreeType）で作ります。文字は同梱の切り出しフォント（`ktgs_assets/`・Noto Sans CJK JP・SIL OFL 1.1）
 
+## AI の窓口（MCP・読むだけ）
+
+Claude Code などの AI から、保存された診断の結果（SEO・AEO・GEO の点数と直すこと）と、計測の集計（AIクローラー・検索エンジン・人の訪問）を読めます。
+新しい診断をかける・設定を変えることはできません。呼び出しは `ktgs_data/api_log.jsonl` に残ります。
+
+1. `ktrackgeoseo_config.php` に `define('KTGS_API_TOKEN', '…');`（32字以上。`php -r "echo bin2hex(random_bytes(32));"`）。無ければ `?api=mcp` は 404（閉じている）
+2. 手元の PC に `public/ktrackgeoseo_mcp.php` を置き、AI に登録する
+
+```bash
+claude mcp add ktrackgeoseo \
+  -e KTGS_URL=https://example.co.jp/seo/ktrackgeoseo.php \
+  -e KTGS_TOKEN=（サーバーに入れた合言葉） \
+  -- php /path/to/ktrackgeoseo_mcp.php
+```
+
+道具は `seo_results`（診断の一覧）・`seo_result`（1件の点数と直すこと）・`seo_crawlers`（AIクローラーなどの訪問の集計）の3つです。
+
 ## 動作要件
 
 - PHP 8.0 以上（curl・dom・mbstring・gd〔FreeType〕拡張。intl があれば全角・半角の正規化が Kurage GEO と完全に揃います）
